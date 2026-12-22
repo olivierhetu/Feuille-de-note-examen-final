@@ -1,0 +1,15 @@
+from models.comportement import Comportement
+from models.actions.action_attaque import ActionAttaque
+from models.actions.action_defense import ActionDefense
+
+
+class ComportementFurtif(Comportement):
+    
+    def __init__(self):
+        self._tour  = 0
+    
+    def agir(self, ennemi):
+        self._tour +=1
+        if self._tour % 2 == 0:
+           return ActionAttaque()
+        return ActionDefense
